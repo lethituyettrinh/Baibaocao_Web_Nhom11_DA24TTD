@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog làm đẹp 3CÊM với bí quyết chăm sóc da, tóc, cơ thể và trang điểm.">
+    <title>Blog làm đẹp | 3CÊM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="blog" class="overflow-x-hidden bg-white text-[#30272B] antialiased selection:bg-rose-100 selection:text-rose-700">
+    <svg class="absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="blog-icon-skin" viewBox="0 0 24 24"><path d="M12 2.75S6.5 9.05 6.5 13.3a5.5 5.5 0 0 0 11 0C17.5 9.05 12 2.75 12 2.75Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.25"/></symbol>
+            <symbol id="blog-icon-hair" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.75"/><circle cx="7.5" cy="16.5" r="2.75"/><path d="m9.5 9.5 10 10M9.5 14.5l10-10"/></symbol>
+            <symbol id="blog-icon-body" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M6.5 21v-2.25a5.5 5.5 0 0 1 11 0V21M12 7.5v5.25M9 11.25 12 12.75l3-1.5"/></symbol>
+            <symbol id="blog-icon-makeup" viewBox="0 0 24 24"><path d="M9 3.5h6v5H9zM8 8.5h8v9H8zM7 17.5h10v3H7z"/><path d="M10.5 3.5v-1h3v1M10.5 13h3"/></symbol>
+            <symbol id="blog-icon-tips" viewBox="0 0 24 24"><path d="m12 3 .95 3.05L16 7l-3.05.95L12 11l-.95-3.05L8 7l3.05-.95L12 3ZM18.5 13l.6 1.9L21 15.5l-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6.6-1.9ZM6 14l.8 2.2L9 17l-2.2.8L6 20l-.8-2.2L3 17l2.2-.8L6 14Z"/></symbol>
+        </defs>
+    </svg>
+    <!-- ==================== HEADER (rendered by js/lunavia-pages.js) ==================== -->
+    <div id="siteHeader"></div>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <nav class="mx-auto max-w-[1380px] px-4 py-5 text-xs text-neutral-500 sm:px-6" aria-label="Đường dẫn trang"><ol class="flex items-center gap-3"><li><a class="hover:text-[#E83E78]" href="index.html?popup=seen">Trang chủ</a></li><li aria-hidden="true">›</li><li class="font-medium text-[#E83E78]" aria-current="page">Blog làm đẹp</li></ol></nav>
+
+        <section class="mx-auto max-w-[1380px] px-4 sm:px-6">
+            <div class="seamless-banner grid overflow-hidden rounded-2xl bg-[#FFF6F8] lg:grid-cols-[.9fr_1.1fr]">
+                <div class="seamless-copy flex min-h-[360px] flex-col justify-center p-8 sm:p-12 lg:min-h-[500px]"><p class="text-xs font-bold uppercase tracking-[.15em] text-[#E83E78]">Blog làm đẹp</p><h1 class="mt-4 font-['Times_New_Roman',serif] text-4xl font-bold leading-[1.1] text-black sm:text-5xl">Bí quyết<br><span class="font-bold italic text-[#EC4F83]">đẹp hơn mỗi ngày</span></h1><p class="mt-6 max-w-lg text-sm leading-7 text-neutral-600">Khám phá kiến thức chăm sóc da, tóc và cơ thể từ chuyên gia, cập nhật xu hướng làm đẹp mới nhất và những mẹo hay giúp bạn tự tin tỏa sáng mỗi ngày.</p><a class="mt-7 w-fit rounded-lg bg-[#E83E78] px-6 py-3 text-sm font-semibold text-white" href="#danh-muc">Khám phá ngay &nbsp;→</a></div>
+                <!-- THAY ẢNH NGƯỜI MẪU BANNER BLOG TẠI ĐÂY -->
+                <!-- HERO IMAGE: thêm ảnh người mẫu blog tại đây -->
+                <div data-image-slot="blog-hero-model"><img src="images/blog-hero-routine-mockup.png" alt="Chăm sóc da mỗi ngày"></div>
+            </div>
+        </section>
+
+        <section class="mx-auto grid max-w-[1380px] gap-10 px-4 py-14 sm:px-6 xl:grid-cols-[minmax(0,2.15fr)_minmax(300px,.85fr)]">
+            <div>
+                <h2 class="border-l-2 border-[#E83E78] pl-3 font-serif text-2xl">Bài viết nổi bật</h2>
+                <article class="mt-6 grid overflow-hidden rounded-xl border border-[#F1DCE3] md:grid-cols-[1.08fr_.92fr]">
+                    <!-- THAY ẢNH BÀI VIẾT NỔI BẬT TẠI ĐÂY -->
+                    <!-- ARTICLE IMAGE: thêm ảnh bài viết nổi bật tại đây -->
+                    <div class="min-h-[350px] bg-[#F8ECEF]" data-image-slot="featured-article"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-daily-routine-mockup.png" alt="Quy trình chăm sóc da mỗi ngày"></div>
+                    <div class="flex flex-col justify-center p-7"><p class="text-[11px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-4 font-serif text-2xl leading-tight sm:text-3xl">Các bước chăm sóc da đúng cách mỗi ngày</h3><p class="mt-4 text-sm leading-6 text-neutral-600">Quy trình các bước đơn giản giúp làn da sạch khỏe, căng mịn và rạng rỡ mỗi ngày mà bạn có thể dễ dàng thực hiện tại nhà.</p><p class="mt-6 flex flex-wrap gap-5 text-xs text-neutral-500"><span>▣ 20/05/2024</span><span>◷ 8 phút đọc</span></p><a class="mt-7 text-sm font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div>
+                </article>
+            </div>
+            <aside>
+                <h2 class="font-serif text-2xl">Bài viết nổi bật</h2>
+                <div class="mt-6 divide-y divide-[#F1E4E8]">
+                    <article class="grid grid-cols-[92px_1fr] gap-4 py-4 first:pt-0"><div class="flex aspect-square items-center justify-center rounded-lg bg-[#F8ECEF] text-xs text-[#C98A9E]" data-image-slot="featured-thumb-1"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-daily-routine-mockup.png" alt="Quy trình chăm sóc da">Ảnh nhỏ</div><div><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-2 font-serif text-base leading-5">Các bước chăm sóc da đúng cách mỗi ngày</h3><p class="mt-2 text-[10px] text-neutral-500">20/05/2024</p></div></article>
+                    <article class="grid grid-cols-[92px_1fr] gap-4 py-4"><div class="flex aspect-square items-center justify-center rounded-lg bg-[#F8ECEF] text-xs text-[#C98A9E]" data-image-slot="featured-thumb-2"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-sunscreen-mockup.png" alt="Kem chống nắng">Ảnh nhỏ</div><div><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-2 font-serif text-base leading-5">Cách chọn kem chống nắng phù hợp với làn da</h3><p class="mt-2 text-[10px] text-neutral-500">18/05/2024</p></div></article>
+                    <article class="grid grid-cols-[92px_1fr] gap-4 py-4"><div class="flex aspect-square items-center justify-center rounded-lg bg-[#F8ECEF] text-xs text-[#C98A9E]" data-image-slot="featured-thumb-3"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-sensitive-skin-mockup.png" alt="Routine phục hồi da nhạy cảm">Ảnh nhỏ</div><div><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-2 font-serif text-base leading-5">Routine phục hồi da khô và nhạy cảm</h3><p class="mt-2 text-[10px] text-neutral-500">15/05/2024</p></div></article>
+                    <article class="grid grid-cols-[92px_1fr] gap-4 py-4"><div class="flex aspect-square items-center justify-center rounded-lg bg-[#F8ECEF] text-xs text-[#C98A9E]" data-image-slot="featured-thumb-4"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-haircare-mockup.png" alt="Chăm sóc tóc mềm mượt">Ảnh nhỏ</div><div><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc tóc</p><h3 class="mt-2 font-serif text-base leading-5">Bí quyết giữ mái tóc mềm mượt</h3><p class="mt-2 text-[10px] text-neutral-500">12/05/2024</p></div></article>
+                    <article class="grid grid-cols-[92px_1fr] gap-4 py-4"><div class="flex aspect-square items-center justify-center rounded-lg bg-[#F8ECEF] text-xs text-[#C98A9E]" data-image-slot="featured-thumb-5"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-wellness-drink-mockup.png" alt="Nước uống hỗ trợ làn da sáng mịn">Ảnh nhỏ</div><div><p class="text-[10px] font-bold uppercase text-[#E83E78]">Mẹo làm đẹp</p><h3 class="mt-2 font-serif text-base leading-5">Uống gì để có làn da sáng mịn từ bên trong?</h3><p class="mt-2 text-[10px] text-neutral-500">10/05/2024</p></div></article>
+                </div>
+            </aside>
+        </section>
+
+        <section class="mx-auto max-w-[1380px] px-4 pb-16 sm:px-6" id="danh-muc">
+            <h2 class="border-l-2 border-[#E83E78] pl-3 font-serif text-2xl">Danh mục bài viết</h2>
+            <div class="mt-6 flex flex-wrap gap-3" aria-label="Chọn danh mục bài viết">
+                <button class="inline-flex items-center gap-2 rounded-full border border-[#E83E78] bg-[#FFF0F5] px-5 py-2.5 text-xs font-medium text-[#E83E78]" data-blog-tab="skin" type="button" aria-pressed="true"><svg class="h-3.5 w-3.5 shrink-0 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" aria-hidden="true"><use href="#blog-icon-skin"></use></svg><span>Chăm sóc da</span></button>
+                <button class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-5 py-2.5 text-xs font-medium text-neutral-600" data-blog-tab="hair" type="button" aria-pressed="false"><svg class="h-3.5 w-3.5 shrink-0 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" aria-hidden="true"><use href="#blog-icon-hair"></use></svg><span>Chăm sóc tóc</span></button>
+                <button class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-5 py-2.5 text-xs font-medium text-neutral-600" data-blog-tab="body" type="button" aria-pressed="false"><svg class="h-3.5 w-3.5 shrink-0 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" aria-hidden="true"><use href="#blog-icon-body"></use></svg><span>Chăm sóc cơ thể</span></button>
+                <button class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-5 py-2.5 text-xs font-medium text-neutral-600" data-blog-tab="makeup" type="button" aria-pressed="false"><svg class="h-3.5 w-3.5 shrink-0 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" aria-hidden="true"><use href="#blog-icon-makeup"></use></svg><span>Trang điểm</span></button>
+                <button class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-5 py-2.5 text-xs font-medium text-neutral-600" data-blog-tab="tips" type="button" aria-pressed="false"><svg class="h-3.5 w-3.5 shrink-0 fill-none stroke-current stroke-[1.75]" viewBox="0 0 24 24" aria-hidden="true"><use href="#blog-icon-tips"></use></svg><span>Mẹo làm đẹp</span></button>
+            </div>
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="blogCategoryGrid">
+                <article class="overflow-hidden rounded-xl border border-[#F1DCE3] bg-white shadow-[0_6px_24px_rgba(130,70,90,.05)]"><div class="flex aspect-[4/3] items-center justify-center bg-[#F8ECEF] text-center text-[#C98A9E]" data-image-slot="blog-card-1"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-daily-routine-mockup.png" alt="Quy trình chăm sóc da mỗi ngày"><div><span class="text-4xl">▧</span><p class="mt-2 text-xs">Ảnh bài viết</p></div></div><div class="p-6"><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-3 font-serif text-xl">Các bước chăm sóc da đúng cách mỗi ngày</h3><p class="mt-3 text-xs leading-6 text-neutral-600">Quy trình các bước đơn giản giúp làn da sạch khỏe, căng mịn và rạng rỡ mỗi ngày.</p><div class="mt-5 flex justify-between text-[10px] text-neutral-500"><span>▣ 20/05/2024</span><span>◷ 8 phút đọc</span></div><a class="mt-5 block text-right text-xs font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div></article>
+                <article class="overflow-hidden rounded-xl border border-[#F1DCE3] bg-white shadow-[0_6px_24px_rgba(130,70,90,.05)]"><div class="flex aspect-[4/3] items-center justify-center bg-[#F8ECEF] text-center text-[#C98A9E]" data-image-slot="blog-card-2"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-sunscreen-mockup.png" alt="Cách chọn kem chống nắng"><div><span class="text-4xl">▧</span><p class="mt-2 text-xs">Ảnh bài viết</p></div></div><div class="p-6"><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-3 font-serif text-xl">Cách chọn kem chống nắng phù hợp với làn da</h3><p class="mt-3 text-xs leading-6 text-neutral-600">Bí quyết chọn kem chống nắng theo từng loại da, chỉ số SPF/PA và cách sử dụng đúng.</p><div class="mt-5 flex justify-between text-[10px] text-neutral-500"><span>▣ 18/05/2024</span><span>◷ 6 phút đọc</span></div><a class="mt-5 block text-right text-xs font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div></article>
+                <article class="overflow-hidden rounded-xl border border-[#F1DCE3] bg-white shadow-[0_6px_24px_rgba(130,70,90,.05)]"><div class="flex aspect-[4/3] items-center justify-center bg-[#F8ECEF] text-center text-[#C98A9E]" data-image-slot="blog-card-3"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-sensitive-skin-mockup.png" alt="Routine phục hồi da khô nhạy cảm"><div><span class="text-4xl">▧</span><p class="mt-2 text-xs">Ảnh bài viết</p></div></div><div class="p-6"><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc da</p><h3 class="mt-3 font-serif text-xl">Routine phục hồi da khô và nhạy cảm</h3><p class="mt-3 text-xs leading-6 text-neutral-600">Gợi ý routine phục hồi đơn giản cho làn da khô, nhạy cảm, giúp da khỏe mạnh từ bên trong.</p><div class="mt-5 flex justify-between text-[10px] text-neutral-500"><span>▣ 15/05/2024</span><span>◷ 7 phút đọc</span></div><a class="mt-5 block text-right text-xs font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div></article>
+                <article class="overflow-hidden rounded-xl border border-[#F1DCE3] bg-white shadow-[0_6px_24px_rgba(130,70,90,.05)]"><div class="flex aspect-[4/3] items-center justify-center bg-[#F8ECEF] text-center text-[#C98A9E]" data-image-slot="blog-card-4"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-haircare-mockup.png" alt="Bí quyết giữ mái tóc mềm mượt"><div><span class="text-4xl">▧</span><p class="mt-2 text-xs">Ảnh bài viết</p></div></div><div class="p-6"><p class="text-[10px] font-bold uppercase text-[#E83E78]">Chăm sóc tóc</p><h3 class="mt-3 font-serif text-xl">Bí quyết giữ mái tóc mềm mượt</h3><p class="mt-3 text-xs leading-6 text-neutral-600">Những thói quen chăm sóc tóc đúng cách giúp tóc suôn mượt, óng ả và chắc khỏe.</p><div class="mt-5 flex justify-between text-[10px] text-neutral-500"><span>▣ 12/05/2024</span><span>◷ 6 phút đọc</span></div><a class="mt-5 block text-right text-xs font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div></article>
+                <article class="overflow-hidden rounded-xl border border-[#F1DCE3] bg-white shadow-[0_6px_24px_rgba(130,70,90,.05)]"><div class="flex aspect-[4/3] items-center justify-center bg-[#F8ECEF] text-center text-[#C98A9E]" data-image-slot="blog-card-5"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-natural-makeup-mockup.png" alt="Mẹo trang điểm tự nhiên"><div><span class="text-4xl">▧</span><p class="mt-2 text-xs">Ảnh bài viết</p></div></div><div class="p-6"><p class="text-[10px] font-bold uppercase text-[#E83E78]">Trang điểm</p><h3 class="mt-3 font-serif text-xl">5 mẹo trang điểm tự nhiên cho người bận rộn</h3><p class="mt-3 text-xs leading-6 text-neutral-600">Các bí quyết trang điểm nhanh gọn, tự nhiên nhưng vẫn rạng rỡ, phù hợp cho mọi ngày.</p><div class="mt-5 flex justify-between text-[10px] text-neutral-500"><span>▣ 08/05/2024</span><span>◷ 5 phút đọc</span></div><a class="mt-5 block text-right text-xs font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div></article>
+                <article class="overflow-hidden rounded-xl border border-[#F1DCE3] bg-white shadow-[0_6px_24px_rgba(130,70,90,.05)]"><div class="flex aspect-[4/3] items-center justify-center bg-[#F8ECEF] text-center text-[#C98A9E]" data-image-slot="blog-card-6"><img class="absolute inset-0 h-full w-full object-cover" src="images/blog-wellness-drink-mockup.png" alt="Nước uống hỗ trợ làn da sáng mịn"><div><span class="text-4xl">▧</span><p class="mt-2 text-xs">Ảnh bài viết</p></div></div><div class="p-6"><p class="text-[10px] font-bold uppercase text-[#E83E78]">Mẹo làm đẹp</p><h3 class="mt-3 font-serif text-xl">Uống gì để có làn da sáng mịn từ bên trong?</h3><p class="mt-3 text-xs leading-6 text-neutral-600">Top 7 loại nước giàu thanh lọc cơ thể, bổ sung vitamin và chống oxy hóa cho làn da.</p><div class="mt-5 flex justify-between text-[10px] text-neutral-500"><span>▣ 10/05/2024</span><span>◷ 4 phút đọc</span></div><a class="mt-5 block text-right text-xs font-semibold text-[#E83E78]" href="#blog-reader">Đọc tiếp →</a></div></article>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-[1380px] px-4 pb-8 sm:px-6">
+            <div class="seamless-banner grid overflow-hidden rounded-2xl bg-[#FFF0F4] md:grid-cols-[.38fr_.62fr]">
+                <!-- THAY ẢNH SẢN PHẨM BANNER NHẬN TIN TẠI ĐÂY -->
+                <!-- NEWSLETTER IMAGE: thêm ảnh sản phẩm bản tin tại đây -->
+                <div class="min-h-[210px] bg-white/25" data-image-slot="blog-newsletter-products"><img class="absolute inset-0 h-full w-full object-cover object-right" src="images/home-promotion-products-mockup.png" alt="Sản phẩm mỹ phẩm 3CÊM"></div>
+                <div class="seamless-copy flex min-h-[210px] flex-col justify-center p-8"><h2 class="font-['Times_New_Roman',serif] text-3xl font-bold italic text-[#D93670]">Đăng ký nhận bản tin 3CÊM</h2><p class="mt-3 text-xs text-neutral-600">Nhận ngay tips làm đẹp, ưu đãi độc quyền và cập nhật xu hướng mới nhất.</p><form class="lunavia-newsletter mt-5 flex max-w-xl overflow-hidden rounded-lg bg-white"><label class="sr-only" for="blogEmail">Nhập email</label><input class="min-w-0 flex-1 px-4 py-3 text-xs outline-none" id="blogEmail" type="email" placeholder="Nhập email của bạn" required><button class="bg-[#E83E78] px-7 text-xs font-semibold text-white" type="submit">Đăng ký</button></form><p class="mt-3 text-[10px] text-neutral-500">● Chúng tôi cam kết bảo mật thông tin của bạn.</p></div>
+            </div>
+        </section>
+    </main>
+    <!-- ==================== FOOTER ==================== -->
+    <div id="siteFooter"></div>
+    
+    <script src="js/product-data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/lunavia-pages.js"></script>
+    <script src="js/blog.js"></script>
+    <script src="js/spa-navigation.js"></script>
+</body>
+</html>

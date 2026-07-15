@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Danh sách mỹ phẩm đa thương hiệu tại 3CÊM với tìm kiếm, bộ lọc và phân trang.">
+    <title>Sản phẩm | 3CÊM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="products" class="overflow-x-hidden bg-white font-sans text-[#292329] antialiased selection:bg-rose-100 selection:text-rose-700">
+    <!-- ==================== HEADER (rendered by js/navigation.js) ==================== -->
+    <div id="siteNavigation"></div>
+
+    <!-- ==================== THANH TÌM KIẾM LỚN ==================== -->
+    <section class="sticky top-[76px] z-40 border-b border-[#F0DFE5] bg-white/95 shadow-sm backdrop-blur-lg" id="catalogSearchBar">
+        <div class="mx-auto max-w-[1380px] px-4 py-3 sm:px-6 lg:px-8">
+            <form class="flex h-12 overflow-hidden rounded-xl border border-[#EBCED8] bg-white shadow-sm focus-within:border-[#EC4F83] focus-within:ring-4 focus-within:ring-rose-100" id="catalogSearchForm">
+                <label class="sr-only" for="catalogSearchInput">Tìm kiếm sản phẩm</label>
+                <input class="min-w-0 flex-1 px-5 text-sm outline-none placeholder:text-neutral-400" id="catalogSearchInput" type="search" placeholder="Tìm kiếm sản phẩm, thương hiệu hoặc danh mục...">
+                <button class="flex shrink-0 items-center gap-2 bg-[#EC4F83] px-5 text-sm font-semibold text-white transition hover:bg-[#D93D70] sm:px-7" type="submit" aria-label="Tìm kiếm sản phẩm">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <span class="hidden sm:inline">Tìm kiếm</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <!-- ==================== BREADCRUMB ==================== -->
+        <nav class="mx-auto max-w-[1380px] px-4 py-5 text-xs text-neutral-500 sm:px-6 lg:px-8" aria-label="Đường dẫn trang">
+            <ol class="flex items-center gap-3"><li><a class="transition hover:text-[#EC4F83]" href="index.html">Trang chủ</a></li><li aria-hidden="true">›</li><li class="font-medium text-[#EC4F83]" aria-current="page">Sản phẩm</li></ol>
+        </nav>
+
+        <!-- ==================== BỐ CỤC DANH MỤC VÀ SẢN PHẨM ==================== -->
+        <section class="mx-auto grid max-w-[1380px] gap-7 px-4 pb-14 sm:px-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:px-8">
+            <!-- Lớp nền drawer trên mobile -->
+            <button class="fixed inset-0 z-[55] hidden bg-neutral-950/30 backdrop-blur-sm lg:hidden" id="filterBackdrop" type="button" aria-label="Đóng danh mục"></button>
+
+            <!-- Sidebar danh mục -->
+            <aside class="fixed inset-y-0 left-0 z-[60] w-[300px] max-w-[88vw] -translate-x-full overflow-y-auto bg-white p-5 shadow-2xl transition-transform duration-300 lg:sticky lg:top-[148px] lg:z-10 lg:h-fit lg:w-auto lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:p-0 lg:shadow-none" id="filterSidebar" aria-label="Danh mục sản phẩm">
+                <div class="mb-4 flex items-center justify-between lg:hidden"><h2 class="font-serif text-xl">Danh mục sản phẩm</h2><button class="flex h-9 w-9 items-center justify-center rounded-full bg-rose-50 text-xl text-rose-600" id="filterClose" type="button" aria-label="Đóng danh mục">×</button></div>
+
+                <div class="rounded-2xl border border-[#F0DFE5] bg-white p-4 shadow-sm">
+                    <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#EC4F83]">Danh mục sản phẩm</h2>
+                    <p class="text-[11px] leading-4 text-[#9B858D]">Chọn nhanh theo nhu cầu làm đẹp của bạn</p>
+                    <div class="mt-3 space-y-1.5" id="categoryList"></div>
+                </div>
+
+                <div class="mt-5 rounded-2xl border border-[#F0DFE5] bg-white p-4 shadow-sm" id="advancedFilters">
+                    <div class="flex items-center justify-between gap-3">
+                        <h2 class="text-xs font-bold uppercase tracking-[0.16em] text-[#EC4F83]">Bộ lọc</h2>
+                        <button class="text-[11px] font-semibold text-[#EC4F83] transition hover:text-[#D93D70]" id="clearFilters" type="button">Xóa bộ lọc</button>
+                    </div>
+                    <div class="mt-4 space-y-3">
+                        <label class="block text-xs font-medium text-[#5E575E]" for="brandFilter">Thương hiệu
+                            <select class="mt-1.5 h-10 w-full rounded-lg border border-[#F0DFE5] bg-white px-3 text-xs outline-none focus:border-[#EC4F83]" id="brandFilter"><option value="">Tất cả thương hiệu</option></select>
+                        </label>
+                        <label class="block text-xs font-medium text-[#5E575E]" for="priceFilter">Khoảng giá
+                            <select class="mt-1.5 h-10 w-full rounded-lg border border-[#F0DFE5] bg-white px-3 text-xs outline-none focus:border-[#EC4F83]" id="priceFilter">
+                                <option value="">Tất cả mức giá</option><option value="under-200000">Dưới 200.000đ</option><option value="200000-400000">200.000đ - 400.000đ</option><option value="400000-600000">400.000đ - 600.000đ</option><option value="over-600000">Trên 600.000đ</option>
+                            </select>
+                        </label>
+                        <label class="block text-xs font-medium text-[#5E575E]" for="skinTypeFilter">Loại da
+                            <select class="mt-1.5 h-10 w-full rounded-lg border border-[#F0DFE5] bg-white px-3 text-xs outline-none focus:border-[#EC4F83]" id="skinTypeFilter"><option value="">Tất cả loại da</option></select>
+                        </label>
+                        <label class="block text-xs font-medium text-[#5E575E]" for="benefitFilter">Công dụng
+                            <select class="mt-1.5 h-10 w-full rounded-lg border border-[#F0DFE5] bg-white px-3 text-xs outline-none focus:border-[#EC4F83]" id="benefitFilter"><option value="">Tất cả công dụng</option></select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="relative mt-5 overflow-hidden rounded-2xl border border-[#F0DFE5] bg-[#FFF7FA] p-5 shadow-sm">
+                    <!-- Đổi ảnh thẻ ưu đãi thành viên tại: images/home-small-gift-mockup.png -->
+                    <img class="absolute inset-0 h-full w-full object-cover object-right" src="images/home-small-gift-mockup.png" alt="Hộp quà ưu đãi thành viên 3CÊM">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#FFF9FB]/95 via-[#FFF9FB]/84 to-[#FFF9FB]/15"></div>
+                    <div class="relative">
+                        <p class="text-sm font-semibold text-[#EC4F83]">Ưu đãi thành viên</p>
+                        <p class="mt-2 max-w-[190px] text-xs leading-5 text-[#665C61]">Đăng ký để nhận nhiều quyền lợi và ưu đãi đặc biệt.</p>
+                        <a class="mt-4 inline-flex rounded-lg bg-[#EC4F83] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#D93D70]" href="account.html">Đăng ký ngay</a>
+                    </div>
+                </div>
+
+                <div class="mt-5 rounded-2xl border border-[#F0DFE5] bg-white p-5 shadow-sm">
+                    <h2 class="text-sm font-semibold text-[#EC4F83]">Hỗ trợ khách hàng</h2>
+                    <ul class="mt-4 space-y-4 text-xs text-[#777077]">
+                        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-[#EC4F83]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span><span><strong class="block font-medium text-[#292329]">Miễn phí vận chuyển</strong>Đơn hàng từ 499K</span></li>
+                        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-[#EC4F83]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14m0 0-4-4m4 4-4 4"></path><path d="M19 17H5m0 0 4-4m-4 4 4 4"></path></svg></span><span><strong class="block font-medium text-[#292329]">Đổi trả trong 7 ngày</strong>Thủ tục đơn giản</span></li>
+                        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-[#EC4F83]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 7 3v5c0 4.6-2.8 8.2-7 10-4.2-1.8-7-5.4-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span><strong class="block font-medium text-[#292329]">Cam kết chính hãng</strong>Nguồn gốc rõ ràng</span></li>
+                        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-[#EC4F83]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"></path><path d="M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2ZM20 13h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"></path></svg></span><span><strong class="block font-medium text-[#292329]">Tư vấn 24/7</strong>Luôn sẵn sàng hỗ trợ</span></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Nội dung danh sách sản phẩm -->
+            <div class="min-w-0" id="catalogContent">
+                <!-- Banner -->
+                <section class="relative min-h-[260px] overflow-hidden rounded-2xl border border-[#F0DFE5] bg-[#FFF7F9] px-7 py-9 shadow-sm sm:px-10">
+                    <!-- Đổi ảnh banner sản phẩm tại: images/banner-products-catalog-v1.png -->
+                    <img class="absolute inset-0 h-full w-full object-cover object-right" src="images/banner-products-catalog-v1.png" alt="Mỹ phẩm chăm sóc da, tóc và cơ thể 3CÊM">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#FFF9FB]/95 via-[#FFF8FA]/76 to-[#FFF8FA]/8"></div>
+                    <div class="relative z-10 max-w-lg">
+                        <p class="font-['Times_New_Roman',serif] text-2xl font-bold uppercase tracking-wide text-black sm:text-3xl">Rạng rỡ cùng 3CÊM</p>
+                        <h1 class="mt-2 font-['Times_New_Roman',serif] text-3xl font-bold italic text-[#EC4F83] sm:text-4xl">Tự tin tỏa sáng mỗi ngày</h1>
+                        <p class="mt-5 text-lg text-[#777077]">Ưu đãi lên đến <strong class="font-serif text-4xl font-normal text-[#EC4F83]">30%</strong></p>
+                        <a class="mt-5 inline-flex rounded-lg bg-[#EC4F83] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#D93D70]" href="promotion.html">Khám phá ngay</a>
+                    </div>
+                </section>
+
+                <!-- Tiêu đề và điều khiển -->
+                <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                    <div><h2 class="font-['Times_New_Roman',serif] text-3xl" id="catalogTitle">Tất cả sản phẩm</h2></div>
+                    <div class="flex items-center gap-2">
+                        <button class="flex h-11 items-center gap-2 rounded-xl border border-[#F0DFE5] bg-white px-4 text-sm font-medium transition hover:border-[#EC4F83] hover:text-[#EC4F83]" id="filterToggle" type="button" aria-controls="filterSidebar" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg>Bộ lọc</button>
+                        <label class="sr-only" for="sortProducts">Sắp xếp sản phẩm</label>
+                        <select class="h-11 rounded-xl border border-[#F0DFE5] bg-white px-3 text-sm outline-none focus:border-[#EC4F83]" id="sortProducts"><option value="all">Tất cả</option><option value="newest">Mới nhất</option><option value="best-selling">Bán chạy</option><option value="promotion">Ưu đãi</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option><option value="rating">Đánh giá cao</option></select>
+                    </div>
+                </div>
+
+                <!-- Lưới sản phẩm -->
+                <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4" id="productsList" aria-live="polite"></div>
+
+                <!-- Phân trang -->
+                <nav class="mt-9 flex flex-wrap items-center justify-center gap-2" id="pagination" aria-label="Phân trang sản phẩm"></nav>
+            </div>
+        </section>
+
+        <!-- ==================== THANH CAM KẾT ==================== -->
+        <section class="mx-auto max-w-[1380px] px-4 pb-12 sm:px-6 lg:px-8">
+            <div class="grid overflow-hidden rounded-2xl border border-[#F0DFE5] bg-[#FFF7F9] sm:grid-cols-2 lg:grid-cols-4">
+                <div class="flex items-center gap-4 border-b border-[#F0DFE5] p-5 sm:border-r lg:border-b-0"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF0F4] text-[#EC4F83]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.6 2.8 8.2 7 10 4.2-1.8 7-5.4 7-10V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></span><p class="text-sm font-semibold">Sản phẩm chính hãng<span class="mt-1 block text-xs font-normal text-[#777077]">Cam kết 100% chính hãng</span></p></div>
+                <div class="flex items-center gap-4 border-b border-[#F0DFE5] p-5 lg:border-b-0 lg:border-r"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF0F4] text-[#EC4F83]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m20.6 13.4-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2V3.4h10l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span><p class="text-sm font-semibold">Giá cả hợp lý<span class="mt-1 block text-xs font-normal text-[#777077]">Giá tốt đi đôi chất lượng</span></p></div>
+                <div class="flex items-center gap-4 border-b border-[#F0DFE5] p-5 sm:border-b-0 sm:border-r"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF0F4] text-[#EC4F83]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13v-2a8 8 0 0 1 16 0v2"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 13h3v5H5a1 1 0 0 1-1-1v-4Zm16 0h-3v5h2a1 1 0 0 0 1-1v-4Zm-3 5c0 2-1.8 3-4 3h-1"/></svg></span><p class="text-sm font-semibold">Tư vấn miễn phí<span class="mt-1 block text-xs font-normal text-[#777077]">Đội ngũ chuyên nghiệp 24/7</span></p></div>
+                <div class="flex items-center gap-4 p-5"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF0F4] text-[#EC4F83]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><p class="text-sm font-semibold">Giao hàng siêu tốc<span class="mt-1 block text-xs font-normal text-[#777077]">Giao nhanh toàn quốc</span></p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-[#F0DFE5] bg-[#FFF7F9]" data-standard-footer>
+        <div class="mx-auto grid max-w-[1380px] gap-9 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.25fr_.75fr_.85fr_1.2fr] lg:px-8">
+            <div><a class="inline-block text-center" href="index.html"><span class="block font-brand text-[33px] font-bold leading-[0.88] tracking-[-0.05em] text-[#D93D70]"><span class="relative top-[2px]">3</span><span class="relative -top-px -ml-[0.04em]">CÊM</span></span><span class="mt-1 block text-[8px] font-semibold uppercase tracking-[0.5em] text-rose-300">Beauty</span></a><p class="mt-5 max-w-sm text-xs leading-6 text-[#777077]">3CÊM mang đến những sản phẩm chăm sóc sắc đẹp chính hãng từ nhiều thương hiệu uy tín.</p><div class="mt-5 flex gap-3 text-sm"><a class="hover:text-[#EC4F83]" href="https://www.facebook.com/share/1EUuZmuh5Y/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a class="hover:text-[#EC4F83]" href="contact.html" aria-label="Instagram">◎</a><a class="hover:text-[#EC4F83]" href="contact.html" aria-label="TikTok">♪</a><a class="hover:text-[#EC4F83]" href="contact.html" aria-label="YouTube">▶</a></div></div>
+            <div><h2 class="text-sm font-semibold">Về chúng tôi</h2><ul class="mt-5 space-y-3 text-xs text-[#777077]"><li><a class="hover:text-[#EC4F83]" href="about.html">Giới thiệu</a></li><li><a class="hover:text-[#EC4F83]" href="about.html">Chính sách hoạt động</a></li><li><a class="hover:text-[#EC4F83]" href="about.html">Tuyển dụng</a></li><li><a class="hover:text-[#EC4F83]" href="blog.html">Tin tức</a></li><li><a class="hover:text-[#EC4F83]" href="contact.html">Liên hệ</a></li></ul></div>
+            <div><h2 class="text-sm font-semibold">Chính sách</h2><ul class="mt-5 space-y-3 text-xs text-[#777077]"><li><a class="hover:text-[#EC4F83]" href="policies.html#bao-mat">Chính sách bảo mật</a></li><li><a class="hover:text-[#EC4F83]" href="policies.html#doi-tra">Chính sách đổi trả</a></li><li><a class="hover:text-[#EC4F83]" href="policies.html#van-chuyen">Chính sách vận chuyển</a></li><li><a class="hover:text-[#EC4F83]" href="policies.html#dieu-khoan">Điều khoản sử dụng</a></li><li><a class="hover:text-[#EC4F83]" href="policies.html#thanh-toan">Hướng dẫn thanh toán</a></li></ul></div>
+            <div><h2 class="text-sm font-semibold">Đăng ký nhận tin</h2><p class="mt-5 text-xs text-[#777077]">Nhận ưu đãi và tin tức mới nhất từ 3CÊM.</p><form class="mt-4 flex overflow-hidden rounded-lg border border-[#F0DFE5] bg-white" id="newsletterForm"><label class="sr-only" for="newsletterEmail">Thư điện tử</label><input class="min-w-0 flex-1 px-4 py-3 text-xs outline-none" id="newsletterEmail" type="email" placeholder="Nhập thư điện tử của bạn" required><button class="bg-[#EC4F83] px-5 text-xs font-semibold text-white" type="submit">Đăng ký</button></form><p class="mt-5 text-sm font-semibold">Hotline: <span class="text-lg">0347848827</span><span class="block text-[10px] font-normal text-[#777077]">8:00 - 22:00, tất cả các ngày trong tuần</span></p></div>
+        </div>
+        <div class="border-t border-[#F0DFE5]"><div class="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 px-4 py-5 text-[10px] text-[#777077] sm:flex-row sm:px-6 lg:px-8"><p>© 2026 3CÊM. Đã đăng ký bản quyền.</p><div class="flex gap-2"><span class="rounded bg-white px-2 py-1 font-bold text-blue-900">VISA</span><span class="rounded bg-white px-2 py-1 font-bold text-red-600">Mastercard</span><span class="rounded bg-white px-2 py-1 font-bold text-fuchsia-700">MoMo</span><span class="rounded bg-white px-2 py-1 font-bold text-blue-600">ZaloPay</span></div></div></div>
+    </footer>
+
+    <div class="pointer-events-none fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 translate-y-4 rounded-full bg-[#292329] px-5 py-3 text-center text-xs font-medium text-white opacity-0 shadow-md transition" id="toastMessage" role="status" aria-live="polite"></div>
+    <button class="back-to-top pointer-events-none fixed bottom-20 right-5 z-40 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-[#292329] text-white opacity-0 shadow-md transition hover:bg-[#EC4F83]" id="backToTop" type="button" aria-label="Quay lên đầu trang">↑</button>
+
+    
+    <script src="js/product-data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+
+    <script src="js/products.js"></script>
+    <script src="js/spa-navigation.js"></script>
+</body>
+</html>

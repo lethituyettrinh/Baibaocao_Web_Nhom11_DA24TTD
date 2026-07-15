@@ -1,0 +1,224 @@
+/* 3CÊM - lớp giao diện chung, không phụ thuộc thư viện UI ngoài. */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    letter-spacing: normal;
+    word-spacing: normal;
+    font-kerning: auto;
+    font-variant-ligatures: none;
+    text-rendering: auto;
+}
+
+h1,
+h2 {
+    font-family: "Times New Roman", Times, serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.16;
+}
+
+p,
+li {
+    line-height: 1.55;
+}
+
+.font-display {
+    font-family: "Times New Roman", Times, serif !important;
+    font-style: normal !important;
+    font-weight: 600;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    font-kerning: auto;
+    font-variant-ligatures: none;
+}
+
+.font-serif {
+    font-family: "Times New Roman", Times, serif !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    font-kerning: auto;
+    font-variant-ligatures: none;
+}
+
+body[data-page="blog"] main h1,
+body[data-page="blog"] main h2,
+body[data-page="blog"] main h3 {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+body[data-page="about"] main h1,
+body[data-page="about"] main h2,
+body[data-page="about"] main h3 {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+body[data-page="contact"] main h1,
+body[data-page="contact"] main h2,
+body[data-page="contact"] main h3 {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+/* Các vùng này được giữ đúng kích thước để chủ dự án bổ sung ảnh sau. */
+/* Hạ nhẹ số 3 để cân với cụm CÊM theo mẫu logo. */
+.font-brand > span:first-child {
+    top: 3px !important;
+}
+
+[data-image-slot] {
+    position: relative;
+    overflow: hidden;
+    background-color: #fff7f9;
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.95) 0 8%, transparent 9%),
+        linear-gradient(135deg, rgba(250, 221, 230, 0.42), rgba(255, 250, 252, 0.86));
+    color: transparent !important;
+    font-size: 0 !important;
+}
+
+/* Không hiển thị nhãn hoặc biểu tượng giữ chỗ trên giao diện. */
+[data-image-slot] > * {
+    display: none !important;
+}
+
+/* Khi đã bổ sung ảnh thật, luôn hiển thị ảnh bên trong khung giữ chỗ. */
+[data-image-slot] > img {
+    display: block !important;
+}
+
+[data-image-slot].is-round {
+    border-radius: 9999px;
+}
+
+/* Banner nền liền mạch: ảnh phủ toàn bộ khung, nội dung được đặt trực tiếp lên
+   vùng màu sáng của ảnh. Muốn thay ảnh chỉ cần đổi src của thẻ img bên trong. */
+.seamless-banner {
+    position: relative;
+    isolation: isolate;
+}
+
+.seamless-banner > [data-image-slot] {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    min-height: 100% !important;
+    border: 0 !important;
+    border-radius: inherit;
+}
+
+.seamless-banner > [data-image-slot] > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+}
+
+.seamless-banner::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 251, 253, 0.97) 0%, rgba(255, 248, 251, 0.88) 42%, rgba(255, 247, 250, 0.42) 65%, rgba(255, 247, 250, 0.06) 100%);
+}
+
+.seamless-banner > .seamless-copy {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+}
+
+.promotion-combo-banner > [data-image-slot] > img {
+    object-position: right 15%;
+}
+
+@media (max-width: 767px) {
+    .seamless-banner::after {
+        background: linear-gradient(90deg, rgba(255, 251, 253, 0.96), rgba(255, 248, 251, 0.82));
+    }
+
+    .seamless-banner > [data-image-slot] > img {
+        object-position: 72% center;
+    }
+}
+
+/* Thay Font Awesome bằng ký hiệu CSS nhẹ, không tải thư viện ngoài. */
+.fa-solid,
+.fa-regular,
+.fa-brands {
+    display: inline-flex;
+    min-width: 1em;
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    line-height: 1;
+}
+
+.fa-arrow-right::before { content: "→"; }
+.fa-chevron-left::before { content: "‹"; }
+.fa-chevron-right::before { content: "›"; }
+.fa-gift::before { content: "♧"; }
+.fa-truck-fast::before { content: "⇢"; }
+.fa-shield-halved::before { content: "◇"; }
+.fa-headset::before { content: "♧"; }
+.fa-credit-card::before { content: "▭"; }
+.fa-heart::before { content: "♡"; }
+.fa-solid.fa-heart::before { content: "♥"; }
+.fa-cart-shopping {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.5L20 7H6.1'/%3E%3Ccircle cx='10' cy='20' r='1'/%3E%3Ccircle cx='17' cy='20' r='1'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.5L20 7H6.1'/%3E%3Ccircle cx='10' cy='20' r='1'/%3E%3Ccircle cx='17' cy='20' r='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fa-cart-shopping::before {
+    content: none;
+}
+.fa-cart-shopping::after {
+    content: none;
+}
+.fa-envelope::before { content: "✉"; }
+.fa-phone-volume::before { content: "☎"; }
+.fa-arrow-up::before { content: "↑"; }
+.fa-facebook-f::before { content: "f"; }
+.fa-instagram::before { content: "◎"; }
+.fa-tiktok::before { content: "♪"; }
+.fa-youtube::before { content: "▶"; }
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid #e83e78;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
