@@ -74,7 +74,7 @@
         '  <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center px-4 py-2 text-center text-[11px] font-medium sm:grid-cols-3 sm:text-xs">',
         '    <p>Miễn phí vận chuyển cho đơn từ 499K</p>',
         '    <p class="hidden sm:block">Chính hãng 100% · An tâm mua sắm</p>',
-        '    <p class="hidden sm:block">Hỗ trợ khách hàng ' + (contact.phone || "0347848827") + '</p>',
+        '    <button class="hidden hover:underline sm:block" type="button" data-account-modal-trigger>Đăng nhập/Đăng ký</button>',
         "  </div>",
         "</aside>"
     ].join("");
@@ -83,14 +83,14 @@
         '  <div class="mx-auto flex max-w-[1440px] items-center justify-center px-4 py-2 text-center text-[11px] font-medium sm:justify-between sm:text-xs">',
         '    <p>Miễn phí vận chuyển đơn từ 499.000đ</p>',
         '    <div class="hidden items-center gap-5 sm:flex">',
-        '      <a class="transition hover:text-rose-700" href="account.html">Đăng nhập / Đăng ký</a>',
+        '      <button class="transition hover:text-rose-700" type="button" data-account-modal-trigger>Đăng nhập / Đăng ký</button>',
         "    </div>",
         "  </div>",
         "</aside>"
     ].join("");
     var announcementMarkup = activePage === "products" || activePage === "account" ? productAnnouncement : defaultAnnouncement;
     var mobileUtilityLinks = [
-        '<li><a class="block rounded-xl px-4 py-3 font-medium transition' + (activePage === "account" ? " bg-rose-50 text-rose-600" : " text-neutral-700 hover:bg-rose-50 hover:text-rose-600") + '" href="account.html"' + (activePage === "account" ? ' aria-current="page"' : "") + '>Đăng nhập / Đăng ký</a></li>',
+        '<li><button class="block w-full rounded-xl px-4 py-3 text-left font-medium transition' + (activePage === "account" ? " bg-rose-50 text-rose-600" : " text-neutral-700 hover:bg-rose-50 hover:text-rose-600") + '" type="button" data-account-modal-trigger>Đăng nhập / Đăng ký</button></li>',
         '<li><a class="block rounded-xl px-4 py-3 font-medium transition' + (activePage === "cart" ? " bg-rose-50 text-rose-600" : " text-neutral-700 hover:bg-rose-50 hover:text-rose-600") + '" href="cart.html"' + (activePage === "cart" ? ' aria-current="page"' : "") + '>Giỏ hàng</a></li>'
     ].join("");
 

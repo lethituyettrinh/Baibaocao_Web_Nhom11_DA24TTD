@@ -2,12 +2,6 @@
 (function () {
     "use strict";
 
-    var contact = {
-        facebook: "https://www.facebook.com/share/1EUuZmuh5Y/?mibextid=wwXIfr",
-        zalo: "https://zalo.me/0347848827",
-        email: "lethituyettrinh100305@gmail.com"
-    };
-
     function formatMoney(value) {
         return Number(value || 0).toLocaleString("vi-VN") + "đ";
     }
@@ -147,7 +141,7 @@
             '<label class="rounded-xl border border-dashed border-rose-200 p-3 text-xs font-semibold">Ảnh chụp đơn hàng<input class="mt-2 block w-full text-xs" data-preview-input="order" type="file" accept="image/*"><img class="mt-3 hidden max-h-32 rounded-lg object-contain" data-preview="order" alt="Xem trước ảnh đơn hàng"><button class="mt-2 hidden text-rose-600" data-remove-preview="order" type="button">Xóa ảnh</button></label>',
             '<label class="rounded-xl border border-dashed border-rose-200 p-3 text-xs font-semibold">Ảnh hóa đơn chuyển khoản<input class="mt-2 block w-full text-xs" data-preview-input="payment" type="file" accept="image/*"><img class="mt-3 hidden max-h-32 rounded-lg object-contain" data-preview="payment" alt="Xem trước ảnh hóa đơn"><button class="mt-2 hidden text-rose-600" data-remove-preview="payment" type="button">Xóa ảnh</button></label>',
             '</div>',
-            '<p class="mt-4 text-xs leading-5 text-neutral-500">Ảnh chỉ xem trước tạm thời trên trình duyệt, không được tải lên hoặc lưu lại.</p>',
+            '<p class="mt-4 text-xs leading-5 text-neutral-500"></p>',
             '<div class="mt-5 flex flex-wrap gap-3"><button class="rounded-lg border border-[#E83E78] px-4 py-2 text-sm font-semibold text-[#E83E78]" id="copyOrderContent" type="button">Sao chép nội dung đơn hàng</button><button class="rounded-lg border border-[#E83E78] px-4 py-2 text-sm font-semibold text-[#E83E78]" id="printOrder" type="button">In/Lưu đơn hàng</button></div>',
             '</form>'
         ].join("");
@@ -214,21 +208,6 @@
             });
         }
         document.querySelectorAll('[data-copy]').forEach(function (button) { button.addEventListener("click", function () { copyText(button.dataset.copy, "thông tin thanh toán"); }); });
-        document.querySelectorAll('[data-confirm-channel]').forEach(function (link) {
-            var channel = link.dataset.confirmChannel;
-            var destination = channel === "zalo" ? contact.zalo : channel === "email" ? "mailto:" + contact.email : contact.facebook;
-            link.addEventListener("click", function (event) {
-                event.preventDefault();
-                var values = validate();
-                if (!values) { toast("Vui lòng hoàn thiện thông tin người nhận trước."); return; }
-                toast("Hãy tự gửi đủ ảnh đơn hàng và ảnh hóa đơn chuyển khoản.");
-                if (destination.indexOf("mailto:") === 0) {
-                    var subject = encodeURIComponent("Xác nhận đơn 3CÊM Beauty - " + values.name);
-                    var body = encodeURIComponent("Họ tên: " + values.name + "\nSố điện thoại: " + values.phone + "\nTổng tiền: " + formatMoney(total) + "\nTôi sẽ tự đính kèm ảnh đơn hàng và ảnh hóa đơn chuyển khoản.");
-                    window.open(destination + "?subject=" + subject + "&body=" + body, "_blank");
-                } else { window.open(destination, "_blank", "noopener"); }
-            });
-        });
     }
 
     document.addEventListener("DOMContentLoaded", initializeCheckout);

@@ -495,7 +495,93 @@
         form.reset();
     }, true);
 
+    function initializeAccountModal() {
+        if (document.getElementById("accountModal")) { return; }
+
+        document.body.insertAdjacentHTML("beforeend", `<div class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#A94A70]/30 p-4 backdrop-blur-sm" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+            <button class="absolute inset-0 cursor-default" type="button" data-account-modal-close aria-label="Đóng cửa sổ đăng nhập"></button>
+            <section class="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white px-5 py-8 shadow-2xl sm:px-10 sm:py-9">
+                <button class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-2xl leading-none text-neutral-500 transition hover:bg-rose-50 hover:text-rose-600" type="button" data-account-modal-close aria-label="Đóng">×</button>
+                <div class="text-center"><h2 class="font-serif text-4xl text-rose-500 sm:text-5xl" id="accountModalTitle">Xin chào bạn</h2><p class="mt-3 text-sm text-neutral-500 sm:text-base">Đăng nhập hoặc tạo tài khoản để tiếp tục</p></div>
+                <div class="mt-7 grid grid-cols-2 border-b border-rose-100 bg-rose-50/50 text-sm sm:mt-8 sm:text-base" role="tablist" aria-label="Tài khoản">
+                    <button class="border-b-2 border-rose-500 bg-white px-4 py-4 font-semibold text-rose-500" id="accountLoginTab" type="button" role="tab" aria-selected="true" data-account-tab="login">Đăng nhập</button>
+                    <button class="border-b-2 border-transparent px-4 py-4 font-medium text-neutral-500 transition hover:text-rose-500" id="accountRegisterTab" type="button" role="tab" aria-selected="false" data-account-tab="register">Đăng ký</button>
+                </div>
+                <div class="pt-9 sm:px-4">
+                    <section id="accountLoginPanel" role="tabpanel" aria-labelledby="accountLoginTab" data-account-panel="login"><div class="text-center"><h3 class="font-serif text-3xl text-neutral-900">Chào mừng bạn trở lại</h3><p class="mt-2 text-sm text-neutral-500">Đăng nhập để tiếp tục mua sắm tại 3CÊM</p></div><form class="mt-9 space-y-6" data-account-form><label class="block text-sm font-medium text-neutral-800">Email hoặc số điện thoại<input class="mt-3 h-14 w-full rounded-xl border border-rose-200 px-4 text-base outline-none transition placeholder:text-neutral-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-100" type="text" autocomplete="username" placeholder="Nhập email hoặc số điện thoại" required></label><label class="block text-sm font-medium text-neutral-800">Mật khẩu<div class="relative mt-3"><input class="h-14 w-full rounded-xl border border-rose-200 px-4 pr-14 text-base outline-none transition placeholder:text-neutral-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-100" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required data-account-password><button class="absolute inset-y-0 right-0 w-12 text-neutral-400 hover:text-rose-500" type="button" data-password-toggle aria-label="Hiện mật khẩu">◉</button></div></label><button class="text-sm text-rose-500 hover:underline" type="button">Quên mật khẩu?</button><button class="h-14 w-full rounded-xl bg-rose-500 text-sm font-semibold text-white shadow-lg shadow-rose-200/60 transition hover:bg-rose-600" type="submit">Đăng nhập</button><p class="hidden text-center text-sm text-emerald-600" data-account-success></p></form><div class="mt-7 border-t border-rose-100 pt-6 text-center text-sm text-neutral-500">Chưa có tài khoản? <button class="font-medium text-rose-500 hover:underline" type="button" data-account-tab="register">Đăng ký ngay</button></div></section>
+                    <section class="hidden" id="accountRegisterPanel" role="tabpanel" aria-labelledby="accountRegisterTab" data-account-panel="register"><div class="text-center"><h3 class="font-serif text-3xl text-neutral-900">Tạo tài khoản mới</h3><p class="mt-2 text-sm text-neutral-500">Đăng ký để nhận ưu đãi dành riêng cho bạn</p></div><form class="mt-9 space-y-5" data-account-form><label class="block text-sm font-medium text-neutral-800">Họ và tên<input class="mt-3 h-14 w-full rounded-xl border border-rose-200 px-4 text-base outline-none transition placeholder:text-neutral-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-100" type="text" autocomplete="name" placeholder="Nhập họ và tên" required></label><label class="block text-sm font-medium text-neutral-800">Email hoặc số điện thoại<input class="mt-3 h-14 w-full rounded-xl border border-rose-200 px-4 text-base outline-none transition placeholder:text-neutral-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-100" type="text" autocomplete="username" placeholder="Nhập email hoặc số điện thoại" required></label><label class="block text-sm font-medium text-neutral-800">Mật khẩu<div class="relative mt-3"><input class="h-14 w-full rounded-xl border border-rose-200 px-4 pr-14 text-base outline-none transition placeholder:text-neutral-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-100" type="password" autocomplete="new-password" placeholder="Tạo mật khẩu" required data-account-password><button class="absolute inset-y-0 right-0 w-12 text-neutral-400 hover:text-rose-500" type="button" data-password-toggle aria-label="Hiện mật khẩu">◉</button></div></label><button class="h-14 w-full rounded-xl bg-rose-500 text-sm font-semibold text-white shadow-lg shadow-rose-200/60 transition hover:bg-rose-600" type="submit">Tạo tài khoản</button><p class="hidden text-center text-sm text-emerald-600" data-account-success></p></form><div class="mt-7 border-t border-rose-100 pt-6 text-center text-sm text-neutral-500">Đã có tài khoản? <button class="font-medium text-rose-500 hover:underline" type="button" data-account-tab="login">Đăng nhập ngay</button></div></section>
+                </div>
+            </section>
+        </div>`);
+
+        var modal = document.getElementById("accountModal");
+        var pastelClasses = {
+            "text-rose-500": "text-[#EA5E92]",
+            "hover:text-rose-500": "hover:text-[#D8437B]",
+            "hover:text-rose-600": "hover:text-[#D8437B]",
+            "border-rose-500": "border-[#EF78A5]",
+            "border-rose-200": "border-[#F6BDD2]",
+            "border-rose-100": "border-[#FCE0EA]",
+            "bg-rose-50/50": "bg-[#FFF3F7]",
+            "hover:bg-rose-50": "hover:bg-[#FFE8F0]",
+            "bg-rose-500": "bg-[#F07DA8]",
+            "hover:bg-rose-600": "hover:bg-[#E75891]",
+            "focus:border-rose-500": "focus:border-[#EF78A5]",
+            "focus:ring-rose-100": "focus:ring-[#FBD5E3]",
+            "shadow-rose-200/60": "shadow-[#F29ABC]/45"
+        };
+        modal.querySelectorAll("*").forEach(function (element) {
+            Object.keys(pastelClasses).forEach(function (oldClass) {
+                if (element.classList.contains(oldClass)) { element.classList.replace(oldClass, pastelClasses[oldClass]); }
+            });
+        });
+        modal.querySelectorAll('input[autocomplete="username"]').forEach(function (emailInput) {
+            emailInput.type = "email";
+            emailInput.placeholder = "Nhập email @gmail.com";
+            emailInput.pattern = "[A-Za-z0-9]+@gmail\\.com";
+            emailInput.title = "Email chỉ gồm chữ hoặc số, không có khoảng trắng và phải kết thúc bằng @gmail.com.";
+            function validateEmail() {
+                var isValid = /^[A-Za-z0-9]+@gmail\.com$/.test(emailInput.value);
+                emailInput.setCustomValidity(emailInput.value && !isValid ? "Email không hợp lệ" : "");
+            }
+            emailInput.addEventListener("input", validateEmail);
+            emailInput.addEventListener("invalid", validateEmail);
+        });
+        var lastTrigger = null;
+        function closeModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+            if (lastTrigger && typeof lastTrigger.focus === "function") { lastTrigger.focus(); }
+        }
+        function showPanel(name) {
+            modal.querySelectorAll("[data-account-panel]").forEach(function (panel) { panel.classList.toggle("hidden", panel.dataset.accountPanel !== name); });
+            modal.querySelectorAll('[role="tab"]').forEach(function (tab) {
+                var selected = tab.dataset.accountTab === name;
+                tab.setAttribute("aria-selected", String(selected));
+                tab.classList.toggle("border-[#EF78A5]", selected); tab.classList.toggle("bg-white", selected); tab.classList.toggle("font-semibold", selected); tab.classList.toggle("text-[#EA5E92]", selected);
+                tab.classList.toggle("border-transparent", !selected); tab.classList.toggle("font-medium", !selected); tab.classList.toggle("text-neutral-500", !selected);
+            });
+            var input = modal.querySelector('[data-account-panel="' + name + '"] input');
+            if (input) { input.focus(); }
+        }
+        document.addEventListener("click", function (event) {
+            var trigger = event.target.closest && event.target.closest('[data-account-modal-trigger], a[href="account.html"]');
+            if (trigger) { event.preventDefault(); lastTrigger = trigger; modal.classList.remove("hidden"); modal.classList.add("flex"); document.body.classList.add("overflow-hidden"); showPanel("login"); return; }
+            if (event.target.closest && event.target.closest("[data-account-modal-close]")) { closeModal(); return; }
+            var tab = event.target.closest && event.target.closest("[data-account-tab]");
+            if (tab) { showPanel(tab.dataset.accountTab); return; }
+            var passwordToggle = event.target.closest && event.target.closest("[data-password-toggle]");
+            if (passwordToggle) { var password = passwordToggle.parentElement.querySelector("[data-account-password]"); if (password) { password.type = password.type === "password" ? "text" : "password"; } }
+        });
+        document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !modal.classList.contains("hidden")) { closeModal(); } });
+        modal.querySelectorAll("[data-account-form]").forEach(function (form) { form.addEventListener("submit", function (event) { event.preventDefault(); if (!form.reportValidity()) { return; } var message = form.querySelector("[data-account-success]"); if (message) { message.textContent = "Thông tin hợp lệ. Bạn đã có thể tiếp tục mua sắm."; message.classList.remove("hidden"); } }); });
+    }
+
+    initializeAccountModal();
+
     document.addEventListener("DOMContentLoaded", function () {
+        initializeAccountModal();
         standardizeStaticFooters();
         initializeHeaderSearch(document);
         normalizeFooterAndContact();
